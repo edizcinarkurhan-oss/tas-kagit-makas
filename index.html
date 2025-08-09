@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<title>Taş Kağıt Makas Oyunu</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+  #oyun-kutusu {
+    background: white;
+    padding: 30px 50px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    text-align: center;
+  }
+  button {
+    font-size: 18px;
+    margin: 10px;
+    padding: 10px 25px;
+    cursor: pointer;
+  }
+  #bilgisayarSecim, #sonuc {
+    margin-top: 20px;
+    font-size: 22px;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<div id="oyun-kutusu">
+  <h1>Taş Kağıt Makas</h1>
+  <div>
+    <button onclick="oyna('tas')">Taş</button>
+    <button onclick="oyna('kagit')">Kağıt</button>
+    <button onclick="oyna('makas')">Makas</button>
+  </div>
+
+  <p id="bilgisayarSecim"></p>
+  <p id="sonuc"></p>
+</div>
+
+<script>
+  function oyna(kullaniciSecim) {
+    const secenekler = ['tas', 'kagit', 'makas'];
+    const bilgisayarSecim = secenekler[Math.floor(Math.random() * 3)];
+
+    document.getElementById('bilgisayarSecim').textContent = 'Bilgisayar seçimi: ' + bilgisayarSecim;
+
+    if (kullaniciSecim === bilgisayarSecim) {
+      document.getElementById('sonuc').textContent = 'Berabere!';
+    } else if (
+      (kullaniciSecim === 'tas' && bilgisayarSecim === 'makas') ||
+      (kullaniciSecim === 'kagit' && bilgisayarSecim === 'tas') ||
+      (kullaniciSecim === 'makas' && bilgisayarSecim === 'kagit')
+    ) {
+      document.getElementById('sonuc').textContent = 'Sen kazandın!';
+    } else {
+      document.getElementById('sonuc').textContent = 'Bilgisayar kazandı!';
+    }
+  }
+</script>
+
+</body>
+</html>
